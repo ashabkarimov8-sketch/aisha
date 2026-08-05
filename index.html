@@ -25,37 +25,50 @@
             text-shadow: 0 0 8px rgba(255, 51, 102, 0.6);
             pointer-events: none;
         }
+        /* Стиль для имени в центре */
+        .center-name {
+            position: absolute;
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+            transition: all 2.5s cubic-bezier(0.25, 1, 0.5, 1);
+            text-shadow: 0 0 15px #ff3366, 0 0 25px #ff3366;
+            z-index: 10;
+            pointer-events: none;
+        }
     </style>
 </head>
 <body>
 
+<!-- Имя Айша в центре -->
+<div id="heart-name" class="center-name">Айша</div>
+
 <script>
-    const count = 120; // Количество надписей
+    const count = 130; 
     const body = document.body;
     const particles = [];
 
-    // Математическая формула для контура сердца
     function getHeartPoint(t) {
         const x = 16 * Math.pow(Math.sin(t), 3);
         const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
-        return { x: x * 18, y: y * 18 }; // Умножаем на масштаб
+        return { x: x * 19, y: y * 19 }; 
     }
 
-    // Создаем элементы на странице
     for (let i = 0; i < count; i++) {
         const div = document.createElement('div');
         div.className = 'text-particle';
         div.innerText = 'I love you';
         body.appendChild(div);
 
-        // Случайная начальная позиция при открытии (разброс по экрану)
         const startX = Math.random() * window.innerWidth;
         const startY = Math.random() * window.innerHeight;
 
         div.style.left = startX + 'px';
         div.style.top = startY + 'px';
 
-        // Уголок для формулы сердца (от 0 до 2*PI)
         const t = (i / count) * Math.PI * 2;
         const target = getHeartPoint(t);
 
@@ -63,11 +76,10 @@
             element: div,
             targetX: window.innerWidth / 2 + target.x,
             targetY: window.innerHeight / 2 + target.y,
-            delay: Math.random() * 800 // Небольшая задержка для плавности
+            delay: Math.random() * 800
         });
     }
 
-    // Запуск анимации сбора в сердце
     window.onload = () => {
         setTimeout(() => {
             particles.forEach(p => {
@@ -77,6 +89,17 @@
                     p.element.style.opacity = '1';
                 }, p.delay);
             });
+
+            // Плавное появление имени Айша строго по центру
+            const nameEl = document.getElementById('heart-name');
+            nameEl.style.left = (window.innerWidth / 2) + 'px';
+            nameEl.style.top = (window.innerHeight / 2 - 10) + 'px'; 
+            
+            setTimeout(() => {
+                nameEl.style.opacity = '1';
+                nameEl.style.transform = 'translate(-50%, -50%) scale(1)';
+            }, 1000);
+
         }, 500);
     };
 </script>
