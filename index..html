@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>I Love You Heart</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #0b0b0b;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+        .text-particle {
+            position: absolute;
+            color: #ff3366;
+            font-weight: bold;
+            font-size: 14px;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            transition: all 2s cubic-bezier(0.25, 1, 0.5, 1);
+            text-shadow: 0 0 8px rgba(255, 51, 102, 0.6);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<script>
+    const count = 120; // Количество надписей
+    const body = document.body;
+    const particles = [];
+
+    // Математическая формула для контура сердца
+    function getHeartPoint(t) {
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+        return { x: x * 18, y: y * 18 }; // Умножаем на масштаб
+    }
+
+    // Создаем элементы на странице
+    for (let i = 0; i < count; i++) {
+        const div = document.createElement('div');
+        div.className = 'text-particle';
+        div.innerText = 'I love you';
+        body.appendChild(div);
+
+        // Случайная начальная позиция при открытии (разброс по экрану)
+        const startX = Math.random() * window.innerWidth;
+        const startY = Math.random() * window.innerHeight;
+
+        div.style.left = startX + 'px';
+        div.style.top = startY + 'px';
+
+        // Уголок для формулы сердца (от 0 до 2*PI)
+        const t = (i / count) * Math.PI * 2;
+        const target = getHeartPoint(t);
+
+        particles.push({
+            element: div,
+            targetX: window.innerWidth / 2 + target.x,
+            targetY: window.innerHeight / 2 + target.y,
+            delay: Math.random() * 800 // Небольшая задержка для плавности
+        });
+    }
+
+    // Запуск анимации сбора в сердце
+    window.onload = () => {
+        setTimeout(() => {
+            particles.forEach(p => {
+                setTimeout(() => {
+                    p.element.style.left = p.targetX + 'px';
+                    p.element.style.top = p.targetY + 'px';
+                    p.element.style.opacity = '1';
+                }, p.delay);
+            });
+        }, 500);
+    };
+</script>
+
+</body>
+</html>
